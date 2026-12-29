@@ -1,19 +1,13 @@
 # Customer Return Prediction
 
-How likely is another purchase within a fixed horizon? A LightGBM classifier with sigmoid calibration estimates a probability from purchase frequency and recency.
+**[Read the original training script](train_model_return.py)**
 
-The original classifier settings and contrast function are preserved. Contrast is the difference in mean scores between positive and negative outcomes. ROC AUC assesses ranking and the Brier score assesses probability error. In the seeded simulation the scores are 0.180, 0.740 and 0.200 respectively.
+This script covers household-level purchase history, cohort filters, preprocessing, feature selection, LightGBM training, calibration, evaluation by segment and drift analysis. The Optuna experiment uses a custom score contrasting average predictions for positive and negative outcomes. It is disabled in this snapshot.
 
-The example assumes a 550-day follow-up and complete labels. Training observations must finish follow-up before the chronological test cutoff. Five-fold calibration takes place inside training. The historical eligibility rules, feature engineering and exact label definition are not reproduced.
+## Source and reproducibility
 
-## Reproduce the example
+The file above is an unchanged historical source snapshot, including exploratory branches and comments. It requires the original data environment and supporting modules that are not bundled here. It contains database access calls. Review the source before running it. No customer dataset, credentials or trained model files are included.
 
-Use Python 3.11 in a fresh virtual environment.
+## Separate synthetic example
 
-```bash
-python -m pip install -r requirements.txt
-python model.py
-python -m pytest -q
-```
-
-This standalone reconstruction uses generated data only. All reported metrics describe the simulation. The historical dataset, database connections, fitted model files and operational configuration are excluded.
+The [runnable example](examples/README.md) is a later, simplified reconstruction. Run its commands from the `examples` directory. Its tests and metrics apply only to generated data. They do not validate the historical model.
